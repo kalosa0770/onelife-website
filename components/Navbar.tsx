@@ -1,12 +1,12 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { Plus_Jakarta_Sans, Newsreader } from "next/font/google";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, MapPin, Mail } from "lucide-react";
-import { NAV_GROUPS } from "@/lib/site/nav";
+import { X, MapPin, Mail, AlignRight, ChevronDown } from "lucide-react";
 import { SITE_SETTINGS } from "@/lib/site/content-data";
 import { SocialLinks } from "@/components/site/SocialLinks";
 
@@ -24,10 +24,57 @@ const newsreader = Newsreader({
   display: "swap",
 });
 
-export const Navbar = () => {
-  const [menuOpen, setMenuOpen] = useState(false);
+interface DropdownItem {
+  label: string;
+  href: string;
+}
 
-  // Lock body scroll while the menu overlay is open
+interface NavSectionConfig {
+  id: string;
+  label: string;
+  items: DropdownItem[];
+}
+
+const HOME_DROPDOWN_ITEMS: DropdownItem[] = [
+  { label: "Overview", href: "/#home" },
+  { label: "About", href: "/#about" },
+  { label: "Services", href: "/#services" },
+  { label: "Track Record", href: "/#track-record" },
+  { label: "Leadership", href: "/#leadership" },
+];
+
+const EVENTS_DROPDOWN_ITEMS: DropdownItem[] = [
+  { label: "IMPEX 2027", href: "/impex-2027" },
+  { label: "Smart Woman Summit ’27", href: "/smart-woman-summit" },
+];
+
+const NAV_SECTIONS: NavSectionConfig[] = [
+  {
+    id: "home",
+    label: "Home",
+    items: HOME_DROPDOWN_ITEMS,
+  },
+  {
+    id: "events",
+    label: "Events",
+    items: EVENTS_DROPDOWN_ITEMS,
+  },
+];
+
+export const Navbar = () => {
+  const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [openMobileGroup, setOpenMobileGroup] = useState<string | null>("home");
+  const navRef = useRef<HTMLDivElement>(null);
+
+  // Close menus on route change
+  useEffect(() => {
+    setMenuOpen(false);
+    setOpenDropdown(null);
+  }, [pathname]);
+
+  // Lock body scroll while the mobile menu overlay is open
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
     return () => {
@@ -35,57 +82,77 @@ export const Navbar = () => {
     };
   }, [menuOpen]);
 
+  // Close on Escape or outside click
   useEffect(() => {
-    if (!menuOpen) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        setOpenDropdown(null);
+      }
+    };
+    const onClickOutside = (e: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setOpenDropdown(null);
+      }
+    };
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [menuOpen]);
+    document.addEventListener("mousedown", onClickOutside);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("mousedown", onClickOutside);
+    };
+  }, []);
+
+  // Only render Navbar on the homepage
+  if (pathname !== "/") {
+    return null;
+  }
 
   return (
     <header
-      className={`${plusJakartaSans.variable} ${newsreader.variable} sticky top-0 z-50 w-full bg-[#ED1C24]/95 backdrop-blur`}
+      ref={navRef}
+      className={`${plusJakartaSans.variable} ${newsreader.variable} sticky top-0 z-50 w-full bg-slate-50/95 backdrop-blur`}
       style={{ fontFamily: "var(--font-institutional-sans)" }}
     >
       {/* Utility bar */}
-      <div className="hidden border-b border-white/20 px-8 py-1.5 text-white/80 md:block">
+      <div className="hidden border-b border-slate-200 px-8 py-1.5 text-slate-600 md:block">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 text-[11px] font-medium tracking-wide">
           <div className="flex items-center gap-6">
             {SITE_SETTINGS.address && (
               <span className="flex items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5 shrink-0 text-white/70" />
+                <MapPin className="h-3.5 w-3.5 shrink-0 text-[#ED1C24]" />
                 {SITE_SETTINGS.address}
               </span>
             )}
             {SITE_SETTINGS.email && (
               <a
                 href={`mailto:${SITE_SETTINGS.email}`}
-                className="flex items-center gap-1.5 transition-colors hover:text-white"
+                className="flex items-center gap-1.5 transition-colors hover:text-slate-900"
               >
-                <Mail className="h-3.5 w-3.5 shrink-0 text-white/70" />
+                <Mail className="h-3.5 w-3.5 shrink-0 text-[#ED1C24]" />
                 {SITE_SETTINGS.email}
               </a>
             )}
           </div>
           <SocialLinks
             siteSettings={SITE_SETTINGS}
-            className="gap-4 text-white/80"
+            className="gap-4 text-slate-600"
             iconClassName="h-3.5 w-3.5"
-            hoverClassName="hover:text-white"
+            hoverClassName="hover:text-slate-900"
           />
         </div>
       </div>
 
-      {/* Main bar: just the logo and the menu trigger, identical at every breakpoint */}
-      <nav aria-label="Primary" className="border-b border-white/20 px-4 sm:px-8">
+      {/* Main bar */}
+      <nav aria-label="Primary" className="border-b border-slate-200/80 px-4 sm:px-8">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 lg:h-24">
           <Link
             href="/#home"
-            className="flex shrink-0 items-center rounded-sm border border-white/30 bg-white px-3 py-2"
+            className="flex shrink-0 items-center rounded-sm px-2 py-2"
             aria-label="OneLife home"
           >
             <Image
-              src="/logo-onelife.jpg"
+              src="/logo-onelife.png"
               alt="OneLife"
               width={200}
               height={54}
@@ -94,19 +161,78 @@ export const Navbar = () => {
             />
           </Link>
 
+          {/* Desktop dropdown navigation (lg and up) */}
+          <div className="hidden items-center gap-7 lg:flex">
+            {NAV_SECTIONS.map((menu) => {
+              const isOpen = openDropdown === menu.id;
+              return (
+                <div
+                  key={menu.id}
+                  className="relative"
+                  onMouseEnter={() => setOpenDropdown(menu.id)}
+                  onMouseLeave={() => setOpenDropdown(null)}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenDropdown(isOpen ? null : menu.id)}
+                    aria-expanded={isOpen}
+                    aria-haspopup="menu"
+                    className="inline-flex items-center gap-1.5 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-slate-700 transition-colors hover:text-[#ED1C24]"
+                  >
+                    <span>{menu.label}</span>
+                    <ChevronDown
+                      className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                        isOpen ? "rotate-180 text-[#ED1C24]" : ""
+                      }`}
+                    />
+                  </button>
+
+                  {isOpen && (
+                    <div
+                      role="menu"
+                      className="absolute left-0 top-full z-50 min-w-56 rounded-sm border border-slate-200 bg-white py-2 shadow-lg"
+                    >
+                      {menu.items.map((item) => (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          role="menuitem"
+                          onClick={() => setOpenDropdown(null)}
+                          className="block px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-slate-700 transition-colors hover:bg-slate-50 hover:text-[#ED1C24]"
+                        >
+                          {item.label}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+
+            <Link
+              href="/#contact"
+              className="inline-flex items-center rounded-sm bg-[#ED1C24] px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#c8151c]"
+            >
+              Contact Us
+            </Link>
+          </div>
+
+          {/* Mobile menu trigger (< 1024px) */}
           <button
+            type="button"
             onClick={() => setMenuOpen(true)}
-            className="inline-flex items-center gap-2 rounded-sm p-2 text-white transition-colors hover:text-white/70"
+            className="group inline-flex items-center gap-2.5 rounded-full border border-slate-300 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-slate-900 shadow-2xs transition-all hover:border-[#ED1C24] hover:bg-[#ED1C24] hover:text-white lg:hidden"
             aria-label="Open navigation menu"
             aria-haspopup="dialog"
             aria-expanded={menuOpen}
           >
-            <Menu className="h-7 w-7" />
+            <span>Menu</span>
+            <AlignRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
           </button>
         </div>
       </nav>
 
-      {/* Full-screen menu — slides down from the top, same on mobile and desktop */}
+      {/* Full-screen menu drawer — below large screens */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
@@ -114,73 +240,96 @@ export const Navbar = () => {
             animate={{ y: 0 }}
             exit={{ y: "-100%" }}
             transition={{ type: "tween", duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className={`${plusJakartaSans.variable} ${newsreader.variable} fixed inset-0 z-[70] flex h-dvh w-full flex-col overflow-y-auto bg-[#ED1C24]`}
+            className={`${plusJakartaSans.variable} ${newsreader.variable} fixed inset-0 z-[70] flex h-dvh w-full flex-col overflow-y-auto bg-slate-50 text-slate-900 lg:hidden`}
             style={{ fontFamily: "var(--font-institutional-sans)" }}
             role="dialog"
             aria-modal="true"
             aria-label="Navigation menu"
           >
-            <div className="flex h-20 shrink-0 items-center justify-between border-b border-white/20 px-4 sm:px-8 lg:h-24">
+            <div className="flex h-20 shrink-0 items-center justify-between border-b border-slate-200 px-4 sm:px-8">
               <Link
                 href="/#home"
                 onClick={() => setMenuOpen(false)}
-                className="flex items-center rounded-sm border border-white/30 bg-white px-3 py-2"
+                className="flex items-center px-2 py-2"
                 aria-label="OneLife home"
               >
                 <Image
-                  src="/logo-onelife.jpg"
+                  src="/logo-onelife.png"
                   alt="OneLife"
                   width={200}
                   height={54}
-                  className="h-10 w-auto sm:h-11 lg:h-14"
+                  className="h-10 w-auto sm:h-11"
                 />
               </Link>
               <button
+                type="button"
                 onClick={() => setMenuOpen(false)}
-                className="rounded-sm p-2 text-white transition-colors hover:text-white/70"
+                className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-slate-900 transition-colors hover:border-[#ED1C24] hover:bg-[#ED1C24] hover:text-white"
                 aria-label="Close navigation menu"
               >
-                <X className="h-7 w-7" />
+                <span>Close</span>
+                <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center gap-10 px-6 py-12 sm:px-8 lg:flex-row lg:gap-20 lg:py-16">
-              {NAV_GROUPS.map((group) => (
-                <div key={group.label} className="flex-1">
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/70">
-                    {group.label}
-                  </p>
-                  <ul className="mt-5 space-y-3">
-                    {group.items.map((item) => (
-                      <li key={item.href}>
-                        <Link
-                          href={item.href}
-                          onClick={() => setMenuOpen(false)}
-                          style={{ fontFamily: "var(--font-institutional-serif)" }}
-                          className="text-2xl text-white transition-colors hover:text-white/70 sm:text-3xl"
-                        >
-                          {item.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+            <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center gap-6 px-6 py-10 sm:px-8">
+              {NAV_SECTIONS.map((section) => {
+                const isExpanded = openMobileGroup === section.id;
+                return (
+                  <div
+                    key={section.id}
+                    className="border-b border-slate-200 pb-5"
+                  >
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setOpenMobileGroup(isExpanded ? null : section.id)
+                      }
+                      aria-expanded={isExpanded}
+                      className="flex w-full items-center justify-between py-1 text-left text-xs font-semibold uppercase tracking-[0.2em] text-slate-600 transition-colors hover:text-[#ED1C24]"
+                    >
+                      <span>{section.label}</span>
+                      <ChevronDown
+                        className={`h-4 w-4 transition-transform duration-200 ${
+                          isExpanded ? "rotate-180 text-[#ED1C24]" : ""
+                        }`}
+                      />
+                    </button>
+
+                    {isExpanded && (
+                      <ul className="mt-4 space-y-3 pl-1">
+                        {section.items.map((item) => (
+                          <li key={item.href}>
+                            <Link
+                              href={item.href}
+                              onClick={() => setMenuOpen(false)}
+                              style={{ fontFamily: "var(--font-institutional-serif)" }}
+                              className="text-2xl text-slate-900 transition-colors hover:text-[#ED1C24] sm:text-3xl"
+                            >
+                              {item.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                );
+              })}
             </div>
 
-            <div className="flex shrink-0 flex-col gap-6 border-t border-white/20 px-6 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+            <div className="flex shrink-0 flex-col gap-6 border-t border-slate-200 px-6 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8">
               <Link
                 href="/#contact"
                 onClick={() => setMenuOpen(false)}
-                className="inline-flex w-fit items-center rounded-sm bg-[#F8F7F4] px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-[#ED1C24] transition-colors hover:bg-white"
+                className="inline-flex w-fit items-center rounded-sm bg-[#ED1C24] px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-white transition-colors hover:bg-[#c8151c]"
               >
                 Contact Us
               </Link>
               <SocialLinks
                 siteSettings={SITE_SETTINGS}
-                className="gap-5 text-white"
+                className="gap-5 text-slate-700"
                 iconClassName="h-5 w-5"
-                hoverClassName="hover:text-white/70"
+                hoverClassName="hover:text-[#ED1C24]"
               />
             </div>
           </motion.div>
