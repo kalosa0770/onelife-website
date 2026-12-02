@@ -23,7 +23,7 @@ export const SITE_SETTINGS: SiteSettings = {
   email: "info@onelife.co.zm",
   phone: "+260 961 888 009",
   linkedinUrl: "https://www.linkedin.com/company/onelife",   // ← replace with real URL
-  facebookUrl: "https://www.facebook.com/onelife",           // ← replace with real URL
+  facebookUrl: "https://www.facebook.com/OneLifeCommZambia",           // ← replace with real URL
   instagramUrl: "https://www.instagram.com/onelife",         // ← replace with real URL
   footerBrandBlurb:
     "One strategic partner assembling brand, events, trade intelligence, and digital delivery. 14 years of regional execution across Zambia and SADC-COMESA.",
