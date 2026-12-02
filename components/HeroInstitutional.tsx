@@ -141,9 +141,9 @@ export const HeroInstitutional = ({
         >
           <motion.div variants={fadeUp} className="mb-6 flex items-center gap-3">
             <span className="h-px w-10 bg-[#ED1C24]" />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FF4A50] lg:text-[#ED1C24]">
+            {/* <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FF4A50] lg:text-[#ED1C24]">
               {eyebrow}
-            </span>
+            </span> */}
           </motion.div>
 
           <motion.h1
