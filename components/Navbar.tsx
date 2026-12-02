@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -37,9 +37,9 @@ interface NavSectionConfig {
 
 const HOME_DROPDOWN_ITEMS: DropdownItem[] = [
   { label: "Overview", href: "/#home" },
-  { label: "About", href: "/#about" },
-  { label: "Services", href: "/#services" },
-  { label: "Track Record", href: "/#track-record" },
+  { label: "About", href: "/#who-we-are" },
+  { label: "Services", href: "/#capabilities" },
+  { label: "Track Record", href: "/#featured-cards" },
   { label: "Leadership", href: "/#leadership" },
 ];
 
@@ -67,6 +67,29 @@ export const Navbar = () => {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [openMobileGroup, setOpenMobileGroup] = useState<string | null>("home");
   const navRef = useRef<HTMLDivElement>(null);
+
+  const handleLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
+    const hashIndex = href.indexOf("#");
+    if (hashIndex !== -1) {
+      const targetPath = href.slice(0, hashIndex) || "/";
+      const id = href.slice(hashIndex + 1);
+
+      if (pathname === targetPath && id) {
+        const el = document.getElementById(id);
+        if (el) {
+          e.preventDefault();
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+          window.history.replaceState(null, "", `/#${id}`);
+        }
+      }
+    }
+
+    setMenuOpen(false);
+    setOpenDropdown(null);
+  };
 
   // Close menus on route change
   useEffect(() => {
@@ -148,6 +171,7 @@ export const Navbar = () => {
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 lg:h-24">
           <Link
             href="/#home"
+            onClick={(e) => handleLinkClick(e, "/#home")}
             className="flex shrink-0 items-center rounded-sm px-2 py-2"
             aria-label="OneLife home"
           >
@@ -197,7 +221,7 @@ export const Navbar = () => {
                           key={item.href}
                           href={item.href}
                           role="menuitem"
-                          onClick={() => setOpenDropdown(null)}
+                          onClick={(e) => handleLinkClick(e, item.href)}
                           className="block px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-slate-700 transition-colors hover:bg-slate-50 hover:text-[#ED1C24]"
                         >
                           {item.label}
@@ -211,6 +235,7 @@ export const Navbar = () => {
 
             <Link
               href="/#contact"
+              onClick={(e) => handleLinkClick(e, "/#contact")}
               className="inline-flex items-center rounded-sm bg-[#ED1C24] px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#c8151c]"
             >
               Contact Us
@@ -249,7 +274,7 @@ export const Navbar = () => {
             <div className="flex h-20 shrink-0 items-center justify-between border-b border-slate-200 px-4 sm:px-8">
               <Link
                 href="/#home"
-                onClick={() => setMenuOpen(false)}
+                onClick={(e) => handleLinkClick(e, "/#home")}
                 className="flex items-center px-2 py-2"
                 aria-label="OneLife home"
               >
@@ -302,7 +327,7 @@ export const Navbar = () => {
                           <li key={item.href}>
                             <Link
                               href={item.href}
-                              onClick={() => setMenuOpen(false)}
+                              onClick={(e) => handleLinkClick(e, item.href)}
                               style={{ fontFamily: "var(--font-institutional-serif)" }}
                               className="text-2xl text-slate-900 transition-colors hover:text-[#ED1C24] sm:text-3xl"
                             >
@@ -320,7 +345,7 @@ export const Navbar = () => {
             <div className="flex shrink-0 flex-col gap-6 border-t border-slate-200 px-6 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8">
               <Link
                 href="/#contact"
-                onClick={() => setMenuOpen(false)}
+                onClick={(e) => handleLinkClick(e, "/#contact")}
                 className="inline-flex w-fit items-center rounded-sm bg-[#ED1C24] px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-white transition-colors hover:bg-[#c8151c]"
               >
                 Contact Us

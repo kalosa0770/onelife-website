@@ -45,7 +45,7 @@ export const FeaturedCards = ({ featureCards }: { featureCards: HeroFeatureCard[
     "flex h-10 w-10 items-center justify-center border border-charcoal/15 text-charcoal transition-colors hover:border-onelife-red hover:bg-onelife-red hover:text-white";
 
   return (
-    <section aria-label="Why OneLife" className="border-b border-charcoal/10 bg-white px-5 py-14 sm:px-8 sm:py-20">
+    <section id="featured-cards" aria-label="Why OneLife" className="border-b border-charcoal/10 bg-white px-5 py-14 sm:px-8 sm:py-20">
       <div
         className="mx-auto max-w-7xl"
         role="region"

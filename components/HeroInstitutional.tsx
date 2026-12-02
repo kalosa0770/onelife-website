@@ -69,7 +69,7 @@ export const HeroInstitutional = ({
   }, [index, count, reduceMotion]);
 
   return (
-    <section
+    <section id="home"
       className={`${newsreader.variable} ${plusJakartaSans.variable} relative isolate flex min-h-[calc(100svh-5rem)] flex-col justify-between overflow-hidden bg-[#1F1F22] lg:min-h-[calc(100svh-7.5rem)]`}
       style={{ fontFamily: "var(--font-institutional-sans)" }}
     >
