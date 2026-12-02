@@ -44,7 +44,7 @@ const HOME_DROPDOWN_ITEMS: DropdownItem[] = [
 ];
 
 const EVENTS_DROPDOWN_ITEMS: DropdownItem[] = [
-  { label: "IMPEX 2027", href: "/impex-2027" },
+  { label: "IMPEX 2027", href: "/impex" },
   { label: "Smart Woman Summit ’27", href: "/smart-woman-summit" },
 ];
 
