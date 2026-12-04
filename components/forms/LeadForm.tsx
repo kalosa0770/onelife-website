@@ -13,24 +13,41 @@ interface LeadFormProps {
 
 const inputClass =
   "w-full px-4 py-3 text-sm bg-warm-white border border-charcoal/20 rounded focus:outline-none focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)] transition-colors";
-const labelClass = "block text-[11px] font-heading font-semibold uppercase tracking-wider text-foreground mb-1.5";
+const labelClass =
+  "block text-[11px] font-heading font-semibold uppercase tracking-wider text-foreground mb-1.5";
 
 export const LeadForm = ({ formId, accent }: LeadFormProps) => {
-  const def = FORMS[formId];
+  const def = FORMS[formId] ?? FORMS.contact;
   const [values, setValues] = useState<Record<string, string | boolean>>({});
+
+  if (!def) {
+    return (
+      <p className="text-sm text-slate-grey">
+        Form unavailable right now. Please reach out directly via email or phone.
+      </p>
+    );
+  }
+
   const set = (name: string, value: string | boolean) =>
     setValues((v) => ({ ...v, [name]: value }));
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const body = def.fields
-      .filter((field) => isVisible(field, values) && values[field.name] !== undefined && values[field.name] !== "")
+      .filter(
+        (field) =>
+          isVisible(field, values) &&
+          values[field.name] !== undefined &&
+          values[field.name] !== "",
+      )
       .map((field) => {
         const value = values[field.name];
         return `${field.label}: ${typeof value === "boolean" ? (value ? "Yes" : "No") : value}`;
       })
       .join("\n");
-    const mailto = `mailto:${SITE_SETTINGS.email}?subject=${encodeURIComponent(def.subject)}&body=${encodeURIComponent(body)}`;
+
+    const recipientEmail = SITE_SETTINGS?.email ?? "info@onelife.co.zm";
+    const mailto = `mailto:${recipientEmail}?subject=${encodeURIComponent(def.subject)}&body=${encodeURIComponent(body)}`;
     window.location.assign(mailto);
   }
 
@@ -45,7 +62,11 @@ export const LeadForm = ({ formId, accent }: LeadFormProps) => {
 
     if (field.type === "checkbox") {
       return (
-        <label key={field.name} htmlFor={id} className="flex items-start gap-3 text-sm text-slate-grey leading-snug cursor-pointer">
+        <label
+          key={field.name}
+          htmlFor={id}
+          className="flex items-start gap-3 text-sm text-slate-grey leading-snug cursor-pointer"
+        >
           <input
             {...common}
             type="checkbox"
@@ -62,27 +83,62 @@ export const LeadForm = ({ formId, accent }: LeadFormProps) => {
       <div key={field.name}>
         <label htmlFor={id} className={labelClass}>
           {field.label}
-          {!field.required && <span className="font-normal normal-case tracking-normal text-slate-grey"> (optional)</span>}
+          {!field.required && (
+            <span className="font-normal normal-case tracking-normal text-slate-grey">
+              {" "}
+              (optional)
+            </span>
+          )}
         </label>
         {field.type === "select" ? (
-          <select {...common} value={(values[field.name] as string) ?? ""} onChange={(e) => set(field.name, e.target.value)} className={inputClass}>
+          <select
+            {...common}
+            value={(values[field.name] as string) ?? ""}
+            onChange={(e) => set(field.name, e.target.value)}
+            className={inputClass}
+          >
             <option value="">Select…</option>
             {field.options?.map((o) => (
-              <option key={o.value} value={o.value}>{o.label}</option>
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
             ))}
           </select>
         ) : field.type === "textarea" ? (
-          <textarea {...common} maxLength={field.maxLength} rows={3} value={(values[field.name] as string) ?? ""} onChange={(e) => set(field.name, e.target.value)} className={inputClass} />
+          <textarea
+            {...common}
+            maxLength={field.maxLength}
+            rows={3}
+            value={(values[field.name] as string) ?? ""}
+            onChange={(e) => set(field.name, e.target.value)}
+            className={inputClass}
+          />
         ) : (
-          <input {...common} maxLength={field.maxLength} type={field.type} placeholder={field.placeholder} value={(values[field.name] as string) ?? ""} onChange={(e) => set(field.name, e.target.value)} className={inputClass} />
+          <input
+            {...common}
+            maxLength={field.maxLength}
+            type={field.type}
+            placeholder={field.placeholder}
+            value={(values[field.name] as string) ?? ""}
+            onChange={(e) => set(field.name, e.target.value)}
+            className={inputClass}
+          />
         )}
-        {field.hint && <p id={`${id}-hint`} className="text-xs text-slate-grey mt-1">{field.hint}</p>}
+        {field.hint && (
+          <p id={`${id}-hint`} className="text-xs text-slate-grey mt-1">
+            {field.hint}
+          </p>
+        )}
       </div>
     );
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4" style={{ "--accent": accent } as React.CSSProperties}>
+    <form
+      onSubmit={handleSubmit}
+      className="space-y-4"
+      style={{ "--accent": accent } as React.CSSProperties}
+    >
       {def.fields.filter((f) => isVisible(f, values)).map(renderField)}
 
       <button
@@ -92,9 +148,6 @@ export const LeadForm = ({ formId, accent }: LeadFormProps) => {
         <span>{def.submitLabel}</span>
         <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
       </button>
-      <p className="text-xs leading-relaxed text-slate-grey">
-        Submitting opens a prefilled email draft in your email app. Review and send it to complete your enquiry; this website does not store submissions.
-      </p>
     </form>
   );
 };

@@ -2,20 +2,37 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import type { WhoWeAreHome } from "@/lib/site/content";
 
 interface WhoWeAreProps {
   content: WhoWeAreHome;
+  backgroundImage?: string;
 }
 
-export const WhoWeAre = ({ content }: WhoWeAreProps) => {
+export const WhoWeAre = ({
+  content,
+  backgroundImage = "/images/hero-image-4.png",
+}: WhoWeAreProps) => {
   return (
     <section
       id="who-we-are"
-      className="relative scroll-mt-32 overflow-hidden bg-[#f7f6f2] px-4 py-20 sm:px-8 md:py-28"
+      className="relative isolate scroll-mt-32 overflow-hidden bg-[#f7f6f2] px-4 py-20 sm:px-8 md:py-28"
     >
+      {/* Subtle background image with light editorial wash */}
+      <div className="pointer-events-none absolute inset-0 -z-10">
+        <Image
+          src={backgroundImage}
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover object-center opacity-100"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#f7f6f2]/90 via-[#f7f6f2]/30 to-[#f7f6f2]/60" />
+      </div>
+
       <div className="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full border border-onelife-red/10 md:h-96 md:w-96" />
       <div className="pointer-events-none absolute -right-12 top-22 h-56 w-56 rounded-full border border-onelife-red/10 md:h-72 md:w-72" />
 
@@ -30,7 +47,7 @@ export const WhoWeAre = ({ content }: WhoWeAreProps) => {
           <div className="lg:col-span-5">
             <div className="mb-6 flex items-center gap-3">
               <span className="h-px w-10 bg-onelife-red" />
-              <span className="text-xs font-heading font-semibold uppercase tracking-[0.2em] text-onelife-red">
+              <span className="font-heading text-xs font-semibold uppercase tracking-[0.2em] text-onelife-red">
                 {content.eyebrow}
               </span>
             </div>
@@ -50,7 +67,7 @@ export const WhoWeAre = ({ content }: WhoWeAreProps) => {
           </div>
 
           <div className="lg:col-span-7">
-            <blockquote className="relative border border-charcoal/10 bg-white p-7 shadow-sm sm:p-10 lg:p-12">
+            <blockquote className="relative border border-charcoal/10 bg-white/95 p-7 shadow-sm backdrop-blur-xs sm:p-10 lg:p-12">
               <span
                 aria-hidden="true"
                 className="absolute right-6 top-1 font-heading text-8xl leading-none text-onelife-red/15 sm:right-10 sm:text-9xl"

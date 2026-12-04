@@ -16,7 +16,7 @@ const platforms = [
     text: "A practitioner trade summit in Lusaka connecting buyers, manufacturers and investors across six SADC-COMESA corridors.",
     href: "/events/impex",
     image:
-      "/images/impex.jpg",
+      "/images/hero-image-1.png",
     color: "text-impex-green",
     accent: "bg-impex-green",
   },
@@ -26,7 +26,7 @@ const platforms = [
     title: "Smart Woman Summit ’27",
     text: "Money Out Loud: a year-round women’s financial literacy community with a flagship summit, dates to be announced.",
     href: "/events/smart-woman-summit",
-    image: "/images/sws-women-focused-01.jpg",
+    image: "/images/summit-image.jpg",
     color: "text-sws-rose",
     accent: "bg-sws-rose",
   },

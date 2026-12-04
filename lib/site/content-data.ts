@@ -37,10 +37,10 @@ export const INSTITUTIONAL_HERO_CONTENT: InstitutionalHeroContent = {
   primaryCta: { label: "Explore our work", href: "/capabilities" },
   secondaryCta: { label: "Start a conversation", href: "/contact" },
   images: [
-    "/images/sws-women-focused-01.jpg",
-    "/images/sws-women-leaders-01.jpg",
-    "/images/sws-panel-discussion-01.jpg",
-    "/images/sws-networking-moment-01.jpg",
+    "/images/hero-image-1.png",
+    "/images/hero-image-2.png",
+    "/images/hero-image-3.png",
+    "/images/hero-image-4.png",
   ],
 };
 
@@ -120,9 +120,7 @@ export const HOME_CONTENT = {
         "Market positioning, stakeholder alignment, reputation management, and multi-channel campaign architectures tailored for local and regional African contexts.",
       icon: "Compass",
       image: [
-        "/images/sws-women-leaders-01.jpg",
-        "/images/sws-women-leaders-02.jpg",
-        "/images/sws-women-focused-01.jpg",
+        "/images/strategic-comm-image.png",
       ],
       link: "/capabilities#communications",
     },
@@ -134,11 +132,7 @@ export const HOME_CONTENT = {
         "Full-scale production of national-level dialogues, trade exhibitions, and proprietary summits with zero vendor fragmentation and single-point accountability.",
       icon: "Calendar",
       image: [
-        "/images/sws-panel-discussion-01.jpg",
-        "/images/sws-panel-discussion-02.jpg",
-        "/images/sws-keynote-speaker-01.jpg",
-        "/images/sws-keynote-speaker-02.jpg",
-        "/images/sws-stage-presentation-01.jpg",
+        "/images/flagship-summit-image.png",
       ],
       link: "/capabilities#events",
     },
@@ -150,9 +144,7 @@ export const HOME_CONTENT = {
         "Proprietary corridor data, SME deal-readiness frameworks, and market link facilitation across Southern and Eastern African trade routes.",
       icon: "TrendingUp",
       image: [
-        "/images/sws-women-discussion-01.jpg",
-        "/images/sws-panel-speakers-01.jpg",
-        "/images/sws-audience-engagement-01.jpg",
+        "/images/hero-image-4.png",
       ],
       link: "/capabilities#trade",
     },
@@ -164,10 +156,7 @@ export const HOME_CONTENT = {
         "Delivered in partnership with Mélange Digital: high-velocity content creation, corporate performance marketing, and multimedia publishing.",
       icon: "Layers",
       image: [
-        "/images/sws-networking-moment-01.jpg",
-        "/images/sws-networking-moment-02.jpg",
-        "/images/sws-networking-group-01.jpg",
-        "/images/sws-audience-moment-01.jpg",
+        "/images/hero-image-3.png",
       ],
       link: "/capabilities#digital",
     },

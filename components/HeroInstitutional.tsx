@@ -3,22 +3,14 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Newsreader, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter } from "next/font/google";
 import { AnimatePresence, motion, useReducedMotion, type Variants } from "framer-motion";
 import { ChevronRight } from "lucide-react";
 
-const newsreader = Newsreader({
+const inter = Inter({
   subsets: ["latin"],
   style: ["normal", "italic"],
-  weight: ["300", "400", "500"],
-  variable: "--font-institutional-serif",
-  display: "swap",
-});
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-institutional-sans",
+  weight: ["300", "400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -69,9 +61,9 @@ export const HeroInstitutional = ({
   }, [index, count, reduceMotion]);
 
   return (
-    <section id="home"
-      className={`${newsreader.variable} ${plusJakartaSans.variable} relative isolate flex min-h-[calc(100svh-5rem)] flex-col justify-between overflow-hidden bg-[#1F1F22] lg:min-h-[calc(100svh-7.5rem)]`}
-      style={{ fontFamily: "var(--font-institutional-sans)" }}
+    <section
+      id="home"
+      className={`${inter.className} relative isolate flex min-h-[calc(100svh-5rem)] flex-col justify-between overflow-hidden bg-[#1F1F22] lg:min-h-[calc(100svh-7.5rem)]`}
     >
       {/* Full-bleed background slideshow */}
       <div className="absolute inset-0 z-0 overflow-hidden bg-[#1F1F22]">
@@ -94,7 +86,8 @@ export const HeroInstitutional = ({
               fill
               priority={index === 0}
               sizes="100vw"
-              className="object-cover object-center"
+              loading="eager"
+              className="object-cover object-top"
             />
           </motion.div>
         </AnimatePresence>
@@ -103,9 +96,9 @@ export const HeroInstitutional = ({
       </div>
 
       {/* Minimal hero content */}
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-center px-6 py-16 sm:px-8 lg:px-12 lg:py-24">
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-center px-6 py-16 sm:px-8 lg:px-6 lg:py-24">
         <motion.div
-          className="w-full max-w-2xl"
+          className="w-full md:max-w-4xl max-w-2xl mx-auto text-center justify-center items-center"
           initial="hidden"
           animate="visible"
           variants={stagger}
@@ -121,8 +114,7 @@ export const HeroInstitutional = ({
 
           <motion.h1
             variants={fadeUp}
-            style={{ fontFamily: "var(--font-institutional-serif)" }}
-            className="text-4xl font-light leading-[1.1] tracking-normal text-white sm:text-5xl lg:text-[3.5rem]"
+            className="text-3xl font-light leading-[1.12] tracking-wide text-white sm:text-5xl lg:text-[3.5rem]"
           >
             {headline}
           </motion.h1>
@@ -132,10 +124,7 @@ export const HeroInstitutional = ({
       {/* Bottom banner strip */}
       <div className="relative z-10 w-full bg-[#ED1C24] text-white">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-6 py-3.5 sm:flex-row sm:items-center sm:px-8 lg:px-12">
-          <p
-            style={{ fontFamily: "var(--font-institutional-serif)" }}
-            className="text-lg font-light tracking-normal text-white sm:text-xl"
-          >
+          <p className="text-base font-normal tracking-normal text-white sm:text-lg">
             {stripStatement}
           </p>
           <Link
