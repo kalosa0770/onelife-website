@@ -123,7 +123,7 @@ export const HeroInstitutional = ({
 
       {/* Bottom banner strip */}
       <div className="relative z-10 w-full bg-[#ED1C24] text-white">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-6 py-3.5 sm:flex-row sm:items-center sm:px-8 lg:px-12">
+        <div className="mx-auto flex max-w-7xl flex-col md:items-start items-center text-center justify-between gap-4 px-6 py-3.5 sm:flex-row sm:items-center sm:px-8 lg:px-12">
           <p className="text-base font-normal tracking-normal text-white sm:text-lg">
             {stripStatement}
           </p>
