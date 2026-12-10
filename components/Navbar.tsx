@@ -12,14 +12,12 @@ import { SocialLinks } from "@/components/site/SocialLinks";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
   variable: "--font-institutional-sans",
   display: "swap",
 });
 
 const newsreader = Newsreader({
   subsets: ["latin"],
-  weight: ["400", "500"],
   variable: "--font-institutional-serif",
   display: "swap",
 });
