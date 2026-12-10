@@ -20,6 +20,20 @@ const nextConfig: NextConfig = {
       { source: "/events/smart-woman-summit/register", destination: "/events/smart-woman-summit#register", permanent: true },
     ];
   },
+  async rewrites() {
+    return [
+      {
+        source: "/",
+        has: [{ type: "host", value: "impex.onelife.co.zm" }],
+        destination: "/events/impex",
+      },
+      {
+        source: "/:path((?!events/impex|_next|api|images|favicon.ico).*)",
+        has: [{ type: "host", value: "impex.onelife.co.zm" }],
+        destination: "/events/impex/:path*",
+      },
+    ];
+  },
   images: {
     remotePatterns: [
       {

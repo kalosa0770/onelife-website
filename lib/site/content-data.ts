@@ -31,7 +31,7 @@ export const SITE_SETTINGS: SiteSettings = {
 };
 
 export const INSTITUTIONAL_HERO_CONTENT: InstitutionalHeroContent = {
-  headline: "One accountable partner for brands, events & trade intelligence across Africa.",
+  headline: "Africa Rising: The only partner that brings African brands, events and trade intelligence together.",
   subheadline:
     "14+ years of regional execution, assembled around your challenge — not a rigid agency menu.",
   primaryCta: { label: "Explore our work", href: "/capabilities" },
