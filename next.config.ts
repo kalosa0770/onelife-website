@@ -1,14 +1,39 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Short, shareable URLs for the event pages; also catches old SWS '26 links.
   async redirects() {
     return [
-      { source: "/impex", destination: "/events/impex", permanent: true },
+      // Redirect /events/impex on the main domain to the impex subdomain
+      {
+        source: "/events/impex",
+        has: [{ type: "host", value: "onelife.co.zm" }],
+        destination: "https://impex.onelife.co.zm",
+        permanent: false, // Use true (308) once you verify there are no loops
+      },
+      {
+        source: "/events/impex/:slug*",
+        has: [{ type: "host", value: "onelife.co.zm" }],
+        destination: "https://impex.onelife.co.zm/:slug*",
+        permanent: false,
+      },
+      // Short links on main domain can go straight to the subdomain or /events/impex
+      {
+        source: "/impex",
+        has: [{ type: "host", value: "onelife.co.zm" }],
+        destination: "https://impex.onelife.co.zm",
+        permanent: false,
+      },
+      {
+        source: "/platforms/impex",
+        has: [{ type: "host", value: "onelife.co.zm" }],
+        destination: "https://impex.onelife.co.zm",
+        permanent: false,
+      },
+
+      // Keep other event & platform redirects intact
       { source: "/sws", destination: "/events/smart-woman-summit", permanent: true },
       { source: "/sws-2026", destination: "/events/smart-woman-summit", permanent: true },
       { source: "/smart-woman-summit", destination: "/events/smart-woman-summit", permanent: true },
-      { source: "/platforms/impex", destination: "/events/impex", permanent: true },
       { source: "/platforms/smart-woman-summit", destination: "/events/smart-woman-summit", permanent: true },
       { source: "/platforms", destination: "/#platforms", permanent: true },
       { source: "/events/impex/corridors", destination: "/events/impex#corridors", permanent: true },
