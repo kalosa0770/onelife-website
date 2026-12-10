@@ -63,10 +63,18 @@ const NAV_SECTIONS: NavSectionConfig[] = [
 
 export const Navbar = () => {
   const pathname = usePathname();
+  const [prevPathname, setPrevPathname] = useState(pathname);
   const [menuOpen, setMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [openMobileGroup, setOpenMobileGroup] = useState<string | null>("home");
   const navRef = useRef<HTMLDivElement>(null);
+
+  // Adjust state during render when pathname changes instead of calling setState in useEffect
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
+    setMenuOpen(false);
+    setOpenDropdown(null);
+  }
 
   const handleLinkClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -90,12 +98,6 @@ export const Navbar = () => {
     setMenuOpen(false);
     setOpenDropdown(null);
   };
-
-  // Close menus on route change
-  useEffect(() => {
-    setMenuOpen(false);
-    setOpenDropdown(null);
-  }, [pathname]);
 
   // Lock body scroll while the mobile menu overlay is open
   useEffect(() => {

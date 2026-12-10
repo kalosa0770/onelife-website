@@ -2,7 +2,12 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  type Variants,
+} from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { AMBER } from "../data";
 
@@ -149,7 +154,7 @@ export function PartnershipOptionsCarousel() {
   const prevOption = partnershipOptions[prevIndex];
   const nextOption = partnershipOptions[nextIndex];
 
-  const slideVariants = {
+  const slideVariants: Variants = {
     enter: (dir: 1 | -1) =>
       reduceMotion
         ? { opacity: 1, x: 0, scale: 1 }
@@ -158,7 +163,7 @@ export function PartnershipOptionsCarousel() {
       opacity: 1,
       x: 0,
       scale: 1,
-      transition: { duration: 0.36, ease: [0.22, 1, 0.36, 1] },
+      transition: { duration: 0.36, ease: [0.22, 1, 0.36, 1] as const },
     },
     exit: (dir: 1 | -1) =>
       reduceMotion
@@ -167,7 +172,7 @@ export function PartnershipOptionsCarousel() {
             opacity: 0,
             x: dir * -56,
             scale: 0.985,
-            transition: { duration: 0.28, ease: [0.4, 0, 1, 1] },
+            transition: { duration: 0.28, ease: [0.4, 0, 1, 1] as const },
           },
   };
 
